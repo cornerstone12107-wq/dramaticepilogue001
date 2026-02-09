@@ -1,0 +1,669 @@
+/* ==========================================
+   RESET & BASE STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Part 1 - Pixar Colors */
+    --banana-yellow: #FFE135;
+    --duct-tape-gray: #6B7280;
+    --pixar-bg: #1F2937;
+    --pixar-text: #F9FAFB;
+    --pixar-accent: #FBBF24;
+
+    /* Part 2 - Egypt Colors */
+    --desert-sand: #EDC9AF;
+    --egypt-blue: #1034A6;
+    --egypt-bg: #2C1810;
+    --egypt-text: #F5E6D3;
+
+    /* Part 3 - Pixar Finale Colors */
+    --flame-red: #FF4500;
+    --holy-white: #FFFFFF;
+    --finale-bg: #111827;
+
+    /* Typography */
+    --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-handwriting: 'Caveat', cursive;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+    --shadow-glow: 0 0 20px rgba(255, 225, 53, 0.4);
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.7;
+    color: var(--pixar-text);
+    background: var(--pixar-bg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================
+   MUSIC TOGGLE BUTTON
+   ========================================== */
+.music-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--banana-yellow), var(--pixar-accent));
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-toggle:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: var(--shadow-glow);
+}
+
+.music-toggle:active {
+    transform: scale(0.95);
+}
+
+.music-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--pixar-bg);
+    transition: opacity 0.3s ease;
+}
+
+.music-toggle.playing .music-off {
+    display: none;
+}
+
+.music-toggle:not(.playing) .music-on {
+    display: none;
+}
+
+/* ==========================================
+   CONTAINER & SECTIONS
+   ========================================== */
+.part {
+    min-height: 100vh;
+    padding: var(--spacing-2xl) var(--spacing-md);
+    position: relative;
+    transition: background 0.6s ease;
+}
+
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+}
+
+/* Part 1 - Pixar Style */
+.part-pixar {
+    background: linear-gradient(180deg, #1F2937 0%, #374151 100%);
+}
+
+/* Part 2 - Egypt Style (placeholder) */
+.part-egypt {
+    background: linear-gradient(180deg, var(--egypt-bg) 0%, #1a0f0a 100%);
+}
+
+/* Part 3 - Pixar Finale (placeholder) */
+.part-pixar-finale {
+    background: linear-gradient(180deg, var(--finale-bg) 0%, #000000 100%);
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+.hero {
+    text-align: center;
+    padding: var(--spacing-2xl) 0;
+    margin-bottom: var(--spacing-xl);
+}
+
+.sermon-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+    font-family: var(--font-main);
+}
+
+.title-line {
+    display: block;
+    color: var(--pixar-text);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.title-line.highlight {
+    color: var(--banana-yellow);
+    text-shadow: 0 0 30px rgba(255, 225, 53, 0.6);
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 30px rgba(255, 225, 53, 0.6);
+    }
+
+    50% {
+        text-shadow: 0 0 50px rgba(255, 225, 53, 0.9);
+    }
+}
+
+.sermon-subtitle {
+    font-size: 1.25rem;
+    color: var(--duct-tape-gray);
+    font-weight: 600;
+    font-family: var(--font-main);
+}
+
+/* ==========================================
+   SCRIPTURE BOX
+   ========================================== */
+.scripture-box {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 225, 53, 0.2);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--banana-yellow);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.scripture-text p {
+    margin-bottom: var(--spacing-md);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--pixar-text);
+}
+
+.scripture-text strong {
+    color: var(--banana-yellow);
+    font-weight: 700;
+}
+
+/* ==========================================
+   GREETING BOX
+   ========================================== */
+.greeting-box {
+    margin-bottom: var(--spacing-xl);
+}
+
+.greeting-bubble {
+    background: linear-gradient(135deg, var(--banana-yellow), var(--pixar-accent));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+}
+
+.greeting-bubble:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.greeting-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pixar-bg);
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-handwriting);
+}
+
+.greeting-text-alt {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--pixar-bg);
+    font-family: var(--font-handwriting);
+}
+
+/* ==========================================
+   STORY SECTIONS
+   ========================================== */
+.story-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.story-section.dark-section {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+}
+
+.banana-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+}
+
+.banana-emoji {
+    font-size: 5rem;
+    animation: banana-swing 2s ease-in-out infinite;
+}
+
+@keyframes banana-swing {
+
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+.tape-visual {
+    font-size: 3rem;
+    opacity: 0.7;
+}
+
+.story-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.story-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--banana-yellow);
+}
+
+.story-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--banana-yellow);
+    margin-bottom: var(--spacing-sm);
+}
+
+.story-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--pixar-text);
+}
+
+.price-tag {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--duct-tape-gray);
+    margin: var(--spacing-sm) 0;
+    font-family: var(--font-main);
+}
+
+.price-tag.highlight {
+    color: var(--banana-yellow);
+    text-shadow: 0 0 20px rgba(255, 225, 53, 0.5);
+}
+
+.price-krw {
+    font-size: 1.25rem;
+    color: var(--pixar-accent);
+    margin-bottom: var(--spacing-md);
+}
+
+.highlight-card {
+    background: linear-gradient(135deg, rgba(255, 225, 53, 0.15), rgba(251, 191, 36, 0.1));
+    border: 2px solid var(--banana-yellow);
+    box-shadow: var(--shadow-glow);
+}
+
+.arrow-down {
+    text-align: center;
+    font-size: 3rem;
+    color: var(--banana-yellow);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+/* ==========================================
+   REVEAL BOX (Serial Killer Story)
+   ========================================== */
+.reveal-box {
+    background: rgba(220, 38, 38, 0.1);
+    border: 2px solid rgba(220, 38, 38, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.reveal-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pixar-text);
+    margin-bottom: var(--spacing-sm);
+}
+
+.reveal-warning {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #FCA5A5;
+    margin: var(--spacing-md) 0;
+}
+
+/* ==========================================
+   KEY MESSAGE
+   ========================================== */
+.key-message {
+    margin: var(--spacing-2xl) 0;
+}
+
+.message-box {
+    background: linear-gradient(135deg, rgba(255, 225, 53, 0.2), rgba(251, 191, 36, 0.15));
+    border: 3px solid var(--banana-yellow);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-glow);
+}
+
+.message-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--banana-yellow);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.message-content {
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+.message-main {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pixar-text);
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+}
+
+.message-sub {
+    color: var(--duct-tape-gray);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.message-highlight {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+}
+
+.message-highlight strong {
+    font-size: 1.25rem;
+    color: var(--banana-yellow);
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+.message-highlight ul {
+    list-style: none;
+    margin: var(--spacing-md) 0;
+}
+
+.message-highlight li {
+    font-size: 1.125rem;
+    color: var(--pixar-text);
+    margin-bottom: var(--spacing-sm);
+    padding-left: var(--spacing-md);
+    position: relative;
+}
+
+.message-highlight li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--banana-yellow);
+    font-weight: 700;
+}
+
+.message-conclusion {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--banana-yellow);
+    text-align: center;
+    margin-top: var(--spacing-md);
+}
+
+/* ==========================================
+   DEVICE CARDS (iPad Story)
+   ========================================== */
+.golden-card {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 193, 7, 0.1));
+    border: 2px solid #FFD700;
+}
+
+.device-spec {
+    font-size: 0.875rem;
+    color: var(--pixar-accent);
+    font-family: var(--font-main);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.tragedy-box {
+    background: rgba(220, 38, 38, 0.15);
+    border: 2px dashed rgba(220, 38, 38, 0.4);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.tragedy-emoji {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.tragedy-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #FCA5A5;
+    margin-bottom: var(--spacing-sm);
+}
+
+.tragedy-detail {
+    font-size: 1rem;
+    color: var(--duct-tape-gray);
+}
+
+.broken-card {
+    background: rgba(107, 114, 128, 0.2);
+    border: 2px solid var(--duct-tape-gray);
+}
+
+.broken-insight {
+    font-style: italic;
+    color: var(--pixar-accent);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reflection-box {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.reflection-text {
+    font-size: 1.125rem;
+    color: var(--duct-tape-gray);
+    margin-bottom: var(--spacing-sm);
+}
+
+.reflection-emphasis {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--banana-yellow);
+}
+
+/* ==========================================
+   SCROLL HINT
+   ========================================== */
+.scroll-hint {
+    text-align: center;
+    margin-top: var(--spacing-2xl);
+    padding: var(--spacing-xl) 0;
+}
+
+.scroll-hint p {
+    font-size: 1rem;
+    color: var(--duct-tape-gray);
+    margin-bottom: var(--spacing-sm);
+}
+
+.scroll-arrow {
+    font-size: 2rem;
+    color: var(--banana-yellow);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* ==========================================
+   IMAGE CONTAINERS
+   ========================================== */
+.image-container {
+    margin: var(--spacing-lg) 0;
+    text-align: center;
+}
+
+.image-container img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-container img:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-glow);
+}
+
+.image-caption {
+    margin-top: var(--spacing-sm);
+    font-size: 0.875rem;
+    color: var(--duct-tape-gray);
+    font-style: italic;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+@media (max-width: 480px) {
+    .part {
+        padding: var(--spacing-xl) var(--spacing-sm);
+    }
+
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    .sermon-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .message-box {
+        padding: var(--spacing-lg);
+    }
+
+    .music-toggle {
+        width: 48px;
+        height: 48px;
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .music-icon {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--banana-yellow);
+    outline-offset: 2px;
+}
